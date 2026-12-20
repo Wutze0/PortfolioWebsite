@@ -1,0 +1,44 @@
+---
+const links = [
+  { name: 'About', href: '/about' },
+  { name: 'Education', href: '/education' },
+  { name: 'Experience', href: '/experience' },
+  { name: 'Contact', href: '/contact' },
+];
+---
+
+<header class="topbar">
+  <nav>
+    <ul>
+      {links.map((l) => (
+        <li>
+          <a href={l.href}>
+            {l.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .topbar {
+    border-bottom: 1px solid #ddd;
+    background: #fff;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 1rem 1.5rem;
+  }
+  a {
+    text-decoration: none;
+    color: #333;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
