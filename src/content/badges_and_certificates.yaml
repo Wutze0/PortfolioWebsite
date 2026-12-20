@@ -1,0 +1,12 @@
+#Example:
+#id: someID. Id is needed only with file() loader. glob() loader automatically generates one.
+#title: Example Badge
+#issuer: Example Issuer
+#date: 01/01/2025 (MM/DD/YYYY)
+#image: Path
+
+- id: cisco_introductionToCybersecurity
+  title: Introduction to Cybersecurity
+  issuer: cisco
+  date: 01/27/2025
+  image: ../assets/images/badges_and_certificates/cisco_introductionToCybersecurity.png
