@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const projects = await getCollection(
+  "projects"
+);
+const badges_and_certificates = await getCollection(
+  "badges_and_certificates"
+);
+---
+
+<BaseLayout>
+  <h1>Experience</h1>
+  <p>Here you can find some of my projects and achievements.</p>
+  <ul>
+    {projects.map((p) => (
+      <li>
+        <a href={`/experience/projects/${p.id}/`}>{p.data.title}</a>
+        <br />
+        <small>{p.data.description}</small>
+      </li>
+    ))}
+  </ul>
+  <h2>Badges and Certificates</h2>
+  <ul>
+    {badges_and_certificates.map((bc) => (
+      <li>
+        <a href={`/experience/badges_and_certificates/${bc.id}/`}>{bc.data.title}</a>
+        <br />
+        <small>{bc.data.issuer} - {bc.data.date.toLocaleDateString()}</small>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

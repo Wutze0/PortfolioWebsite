@@ -8,7 +8,7 @@ import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // 4. Define a `loader` and `schema` for each collection
-const blog = defineCollection({
+const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
@@ -18,5 +18,17 @@ const blog = defineCollection({
   }),
 });
 
+const badges_and_certificates = defineCollection({
+  loader: file('./src/content/badges_and_certificates.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      issuer: z.string(),
+      date: z.coerce.date(),
+      image: image(),
+    }),
+});
+
+
 // 5. Export a single `collections` object to register your collection(s)
-export const collections = { blog };
+export const collections = { projects, badges_and_certificates };
