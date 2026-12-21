@@ -2,6 +2,7 @@
 import Navigation from '../components/Navigation.astro';
 import '../styles/global.css';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const {title} = Astro.props;
 ---
 
@@ -10,7 +11,7 @@ const {title} = Astro.props;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" href="/favicon.png" />
+		<link rel="icon" href={`${base}/favicon.png`} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title} | Julian Höflehner</title>
 	</head>
