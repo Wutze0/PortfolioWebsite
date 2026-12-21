@@ -18,7 +18,7 @@ const { Content } = await render(project);
 
 <BaseLayout title={project.data.title}>
   {project.data.image && (
-  <Image src={project.data.image} alt={project.data.title} class="pixel"/>
+  <Image src={project.data.image} alt={project.data.title} class="pixel" format="gif" width={160} height={160}/>
 )}
   <h1>{project.data.title}</h1>
   <p>{project.data.description}</p>
