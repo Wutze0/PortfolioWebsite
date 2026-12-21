@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -15,6 +17,9 @@ const { Content } = await render(project);
 ---
 
 <BaseLayout title={project.data.title}>
+  {project.data.image && (
+  <Image src={project.data.image} alt={project.data.title} class="pixel"/>
+)}
   <h1>{project.data.title}</h1>
   <p>{project.data.description}</p>
   <Content />

@@ -3,6 +3,7 @@ title: Roguelite Game
 description: A game made with Godot, where development is largely AI driven.
 state: ongoing 
 updatedDate: 12/20/2026
+image: ../../assets/images/pixelIcons/factory.gif
 ---
 
 ## Summary

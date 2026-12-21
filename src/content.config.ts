@@ -10,12 +10,14 @@ import { z } from 'astro/zod';
 // 4. Define a `loader` and `schema` for each collection
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '*.{md,mdx}' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    state: z.string(),
-    updatedDate: z.coerce.date().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      state: z.string(),
+      updatedDate: z.coerce.date().optional(),
+      image: image().optional(),
+    }),
 });
 
 const badges_and_certificates = defineCollection({

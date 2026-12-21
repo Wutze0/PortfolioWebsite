@@ -3,6 +3,7 @@ title: Drohnenprojekt
 description: An app to communicate with and steer a tello drone with a backend saving user data.
 state: finished 
 updatedDate: 12/20/2026
+image: ../../assets/images/pixelIcons/drone.gif
 ---
 
 ## Summary

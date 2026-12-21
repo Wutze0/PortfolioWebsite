@@ -183,3 +183,8 @@ pre code {
   main { animation: none; }
   * { transition: none !important; }
 }
+
+.pixel
+{
+  image-rendering: pixelated;
+}
