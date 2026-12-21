@@ -14,7 +14,7 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<BaseLayout>
+<BaseLayout title={project.data.title}>
   <h1>{project.data.title}</h1>
   <p>{project.data.description}</p>
   <Content />

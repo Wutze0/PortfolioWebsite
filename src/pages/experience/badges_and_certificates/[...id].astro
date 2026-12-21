@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 const { bc } = Astro.props;
 ---
 
-<BaseLayout>
+<BaseLayout title={bc.data.title}>
   <h1>{bc.data.title}</h1>
   <p>{bc.data.issuer} - {bc.data.date.toLocaleDateString()}</p>
   <Image src={bc.data.image} alt={bc.data.title} width={800}/>
